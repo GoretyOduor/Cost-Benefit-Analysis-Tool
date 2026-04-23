@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Applied Economics Tool: Cost-Benefit Analyzer | Easy CBA App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0f5 0%, #d9e2ec 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header & Cards */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: #0f2b3d;
+            display: inline-block;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            letter-spacing: -0.3px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .sub {
+            color: #1e4a6e;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            border-left: 5px solid #2c7da0;
+            padding-left: 1rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 1.5rem 1.8rem;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1f6392, #0f4463);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 5px solid #2c7da0;
+            padding-left: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .theory-box {
+            background: #fef9e6;
+            padding: 1.2rem;
+            border-radius: 24px;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            border-left: 4px solid #ffb347;
+        }
+
+        .step-list {
+            list-style-type: none;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            background: #2c7da0;
+            color: white;
+            font-weight: bold;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #1f4e6e;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+
+        button {
+            background: #1f6392;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #0f4a6e;
+            transform: scale(0.97);
+        }
+
+        .result-box {
+            background: #e2f0f7;
+            border-radius: 24px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-weight: 500;
+            border: 1px solid #bdd9e7;
+        }
+
+        .highlight {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0c4e6e;
+        }
+
+        .file-zone {
+            background: #f1f9fe;
+            border: 2px dashed #2c7da0;
+            border-radius: 28px;
+            padding: 1.2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        th {
+            background: #cbdde9;
+        }
+
+        .badge {
+            background: #1f6392;
+            color: white;
+            border-radius: 50px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #2c5a74;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 Cost‑Benefit Analyzer</h1>
+    <div class="sub">Applied Economics · Project Evaluation Tool · Step-by-step CBA</div>
+
+    <!-- Two column layout: left column = theory + generic app features + manual step-by-step -->
+    <div class="grid-2col">
+        <!-- LEFT CARD: Theory & Generic Features & Hand Calculation Steps -->
+        <div class="card">
+            <h2>📘 Theory & Generic Features</h2>
+            <div class="theory-box">
+                <strong>🔹 Cost-Benefit Analysis (CBA)</strong> — a systematic approach to estimate the strengths and weaknesses of alternatives. Used to evaluate projects from a social welfare perspective.<br>
+                <strong>Core Formula:</strong> <code>Net Present Value (NPV) = Σ (Benefits_t - Costs_t) / (1 + r)^t</code><br>
+                If NPV > 0 → project is economically viable.<br>
+                <strong>Benefit-Cost Ratio (BCR)</strong> = PV(Benefits) / PV(Costs). BCR > 1 indicates efficiency.
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <span class="badge">✔ Generic App Features</span>
+                <ul style="margin-top: 0.7rem; margin-left: 1.4rem;">
+                    <li>✅ Manual data entry with dynamic NPV/BCR</li>
+                    <li>✅ Step‑by‑step hand-calculation walkthrough</li>
+                    <li>✅ CSV upload: batch analysis (projects)</li>
+                    <li>✅ Instant results + interpretation</li>
+                    <li>✅ No server required — pure front-end</li>
+                </ul>
+            </div>
+            <h2 style="margin-top: 1.4rem;">✍️ Step‑by‑Step Hand Calculation</h2>
+            <ol class="step-list">
+                <li><strong>Identify time horizon (years)</strong> — typical project life.</li>
+                <li><strong>Estimate annual benefits & costs</strong> (monetary values).</li>
+                <li><strong>Choose discount rate (r)</strong> — e.g., 5% = 0.05.</li>
+                <li><strong>Discount each year's net benefit</strong>: NB_t / (1+r)^t</li>
+                <li><strong>Sum discounted values → NPV</strong></li>
+                <li><strong>Calculate BCR</strong> = PV(Benefits) / PV(Costs).</li>
+                <li><strong>Decision rule:</strong> NPV > 0 or BCR > 1 → Accept.</li>
+            </ol>
+            <div class="result-box" style="background:#fef2e0;">
+                💡 <strong>Example hand-calculation:</strong> Year0 Investment = $1000, Year1 Benefit=$600, Cost=$200 → Net=$400. Discount 5%: PV = 400/1.05 = 381. Year2 Net=$500 → 500/1.1025=453.5 → NPV = 381+453.5-1000 = -165.5 (reject). Simple as that!
+            </div>
+        </div>
+
+        <!-- RIGHT CARD: Manual interactive calculator (simple inputs) + results + upload -->
+        <div class="card">
+            <h2>🧮 Interactive CBA Calculator</h2>
+            <div class="form-group">
+                <label>📅 Project name (optional)</label>
+                <input type="text" id="projName" placeholder="e.g., Solar Farm Project" value="Sample Project">
+            </div>
+            <div class="form-group">
+                <label>💰 Discount rate (r) %</label>
+                <input type="number" id="discountRate" step="0.1" value="5.0">
+            </div>
+            <div class="form-group">
+                <label>📆 Number of years (excluding initial investment year 0)</label>
+                <input type="number" id="numYears" min="1" max="10" value="3">
+            </div>
+            <div id="dynamicYearsInputs" style="margin-bottom: 1rem;">
+                <!-- dynamic fields will appear here -->
+            </div>
+            <div class="form-group">
+                <label>🏁 Initial Investment (Year 0 cost, positive value)</label>
+                <input type="number" id="initialCost" value="10000" step="100">
+            </div>
+            <button id="calculateBtn">📈 Compute NPV & BCR</button>
+            <div id="calcResults" class="result-box" style="margin-top: 1rem;">
+                <strong>Results will appear here</strong> — Click compute.
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload CSV Section: user data upload (batch analysis) -->
+    <div class="card" style="margin-top: 0.5rem;">
+        <h2>📂 Upload Your Own Data (CSV)</h2>
+        <p style="margin-bottom: 0.8rem;">Upload a CSV file with columns: <code>ProjectName, Year, Benefits, Costs</code> or simple project-level aggregate? For simplicity, each row represents a project with its aggregated data: <strong>Name, InitCost, Benefits_Series (comma?)</strong> — we designed a flexible CSV: header: <code>Project,InitialCost,Year1_Benefit,Year1_Cost,Year2_Benefit,Year2_Cost,...</code> up to 5 years. Or use template: <a id="downloadTemplate" style="cursor:pointer; text-decoration:underline;">📥 Download template CSV</a></p>
+        <div class="file-zone">
+            <input type="file" id="csvUpload" accept=".csv">
+            <button id="processCsvBtn" style="margin-left: 1rem;">🔍 Analyze Uploaded Projects</button>
+        </div>
+        <div id="csvResultsArea" style="margin-top: 1rem; overflow-x: auto;">
+            <!-- results from CSV will be shown as table -->
+        </div>
+        <div class="theory-box" style="margin-top: 0.8rem; font-size:0.85rem">
+            ⚡ <strong>CSV format example (max 3 years demo):</strong><br>
+            Project,InitialCost,Year1_Benefit,Year1_Cost,Year2_Benefit,Year2_Cost,Year3_Benefit,Year3_Cost<br>
+            Green Energy,50000,20000,5000,25000,4000,30000,3000<br>
+            Highway,120000,45000,12000,50000,10000,55000,11000
+        </div>
+    </div>
+
+    <!-- Additional: Step by step hand-calculation demo with real numbers from current manual calculator -->
+    <div class="card">
+        <h2>📐 Step‑by‑Step Hand Calculation Walkthrough (based on your inputs)</h2>
+        <div id="stepByStepDisplay" style="background:#f9fafb; border-radius: 24px; padding: 1rem;">
+            <em>👉 Use the interactive calculator above, then see detailed breakdown here.</em>
+        </div>
+    </div>
+    <footer>
+        🧾 Applied Economics Tool | NPV & BCR | Fully client‑side | Upload CSV to bulk analyze
+    </footer>
+</div>
+
+<script>
+    // DOM elements
+    const numYearsInput = document.getElementById('numYears');
+    const yearsContainer = document.getElementById('dynamicYearsInputs');
+    const discountInput = document.getElementById('discountRate');
+    const initialCostInput = document.getElementById('initialCost');
+    const projNameInput = document.getElementById('projName');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const calcResultsDiv = document.getElementById('calcResults');
+    const stepByStepDiv = document.getElementById('stepByStepDisplay');
+    const csvFileInput = document.getElementById('csvUpload');
+    const processCsvBtn = document.getElementById('processCsvBtn');
+    const csvResultsArea = document.getElementById('csvResultsArea');
+
+    // Store year fields references
+    let benefitFields = [];
+    let costFields = [];
+
+    function rebuildYearInputs() {
+        let years = parseInt(numYearsInput.value);
+        if (isNaN(years) || years < 1) years = 1;
+        if (years > 10) years = 10;
+        yearsContainer.innerHTML = '';
+        benefitFields = [];
+        costFields = [];
+
+        for (let i = 1; i <= years; i++) {
+            const yearDiv = document.createElement('div');
+            yearDiv.style.display = 'flex';
+            yearDiv.style.gap = '1rem';
+            yearDiv.style.marginBottom = '0.8rem';
+            yearDiv.style.flexWrap = 'wrap';
+            yearDiv.innerHTML = `
+                <div style="flex:1"><label>Year ${i} - Benefits ($)</label><input type="number" id="benefit_${i}" value="${i === 1 ? 5000 : (i===2? 6000: 7000)}" step="100" class="benefit-input"></div>
+                <div style="flex:1"><label>Year ${i} - Costs ($)</label><input type="number" id="cost_${i}" value="${i === 1 ? 2000 : (i===2? 1800: 1500)}" step="100" class="cost-input"></div>
+            `;
+            yearsContainer.appendChild(yearDiv);
+            const benefitInp = document.getElementById(`benefit_${i}`);
+            const costInp = document.getElementById(`cost_${i}`);
+            benefitFields.push(benefitInp);
+            costFields.push(costInp);
+        }
+    }
+
+    numYearsInput.addEventListener('input', rebuildYearInputs);
+    rebuildYearInputs();
+
+    // NPV Calculation & step by step
+    function computeNPVAndBCR() {
+        const r_percent = parseFloat(discountInput.value);
+        const r = r_percent / 100;
+        const initialCost = parseFloat(initialCostInput.value);
+        if (isNaN(r) || isNaN(initialCost)) {
+            calcResultsDiv.innerHTML = '<strong>⚠️ Invalid discount rate or initial cost.</strong>';
+            stepByStepDiv.innerHTML = '<em>Please provide valid numbers.</em>';
+            return;
+        }
+
+        const years = benefitFields.length;
+        let pvBenefits = 0;
+        let pvCosts = 0;
+        let stepDetails = [];
+        let totalDiscountedNet = 0;
+
+        for (let t = 1; t <= years; t++) {
+            const benefit = parseFloat(benefitFields[t-1]?.value) || 0;
+            const cost = parseFloat(costFields[t-1]?.value) || 0;
+            const net = benefit - cost;
+            const discountFactor = Math.pow(1 + r, t);
+            const pvNet = net / discountFactor;
+            const pvBenefitSingle = benefit / discountFactor;
+            const pvCostSingle = cost / discountFactor;
+
+            pvBenefits += pvBenefitSingle;
+            pvCosts += pvCostSingle;
+            totalDiscountedNet += pvNet;
+
+            stepDetails.push({
+                year: t,
+                benefit,
+                cost,
+                net,
+                discountFactor: discountFactor.toFixed(4),
+                pvNet: pvNet.toFixed(2),
+                pvBenefit: pvBenefitSingle.toFixed(2),
+                pvCost: pvCostSingle.toFixed(2)
+            });
+        }
+
+        const npv = totalDiscountedNet - initialCost;
+        const bcr = (pvBenefits / (pvCosts + initialCost)).toFixed(4);
+        const verdict = npv > 0 ? '✅ ACCEPT (NPV > 0)' : (npv < 0 ? '❌ REJECT (NPV < 0)' : '⚖️ NEUTRAL');
+
+        // Display results
+        calcResultsDiv.innerHTML = `
+            <strong>📌 Project:</strong> ${projNameInput.value || 'Unnamed'}<br>
+            <strong>💰 NPV (Net Present Value):</strong> <span class="highlight">$${npv.toFixed(2)}</span><br>
+            <strong>📊 Benefit-Cost Ratio (BCR):</strong> <span class="highlight">${bcr}</span><br>
+            <strong>🧾 Decision:</strong> ${verdict}<br>
+            <strong>📈 PV(Benefits):</strong> $${pvBenefits.toFixed(2)} &nbsp;|&nbsp; <strong>PV(Costs including initial):</strong> $${(pvCosts + initialCost).toFixed(2)}
+        `;
+
+        // Build step by step hand-calculation view
+        let stepHtml = `<div style="font-weight:600; margin-bottom: 0.5rem;">🔢 Detailed Hand Calculation (Discount rate = ${r_percent}%)</div>`;
+        stepHtml += `<table style="width:100%; font-size:0.8rem;"><thead><tr><th>Year</th><th>Benefit($)</th><th>Cost($)</th><th>Net($)</th><th>Discount Factor</th><th>PV of Net($)</th></tr></thead><tbody>`;
+        for (let s of stepDetails) {
+            stepHtml += `<tr>
+                <td>${s.year}</td><td>${s.benefit.toFixed(2)}</td><td>${s.cost.toFixed(2)}</td>
+                <td>${s.net.toFixed(2)}</td><td>1/(1+r)^${s.year} = ${s.discountFactor}</td>
+                <td>${s.pvNet}</td>
+            </tr>`;
+        }
+        stepHtml += `<tr style="background:#e2eaf1;"><td colspan="5"><strong>Sum of PV(Net) = </strong></td><td><strong>${totalDiscountedNet.toFixed(2)}</strong></td></tr>`;
+        stepHtml += `<tr style="background:#f0f2f5;"><td colspan="5"><strong>Minus Initial Cost (Year 0) = </strong></td><td><strong>-$${initialCost.toFixed(2)}</strong></td></tr>`;
+        stepHtml += `<tr style="background:#cfe3f0;"><td colspan="5"><strong>NPV = </strong></td><td><strong>${npv.toFixed(2)}</strong></td></tr>`;
+        stepHtml += `</tbody></table><p><strong>Benefit-Cost Ratio:</strong> PV(Benefits) / (PV(Costs)+InitialCost) = ${pvBenefits.toFixed(2)} / ${(pvCosts+initialCost).toFixed(2)} = ${bcr}</p>`;
+        stepByStepDiv.innerHTML = stepHtml;
+    }
+
+    calculateBtn.addEventListener('click', computeNPVAndBCR);
+
+    // ---- CSV UPLOAD & BULK ANALYSIS ----
+    // Template generation
+    function downloadCSVTemplate() {
+        const headers = ["Project", "InitialCost", "Year1_Benefit", "Year1_Cost", "Year2_Benefit", "Year2_Cost", "Year3_Benefit", "Year3_Cost"];
+        const sampleRow = ["Solar Farm", "80000", "25000", "5000", "28000", "4800", "30000", "4500"];
+        const sampleRow2 = ["Wind Turbine", "120000", "40000", "8000", "42000", "7800", "45000", "7500"];
+        let csvContent = headers.join(",") + "\n";
+        csvContent += sampleRow.join(",") + "\n";
+        csvContent += sampleRow2.join(",") + "\n";
+        const blob = new Blob([csvContent], { type: "text/csv" });
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = "cba_template.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+    document.getElementById("downloadTemplate").addEventListener("click", downloadCSVTemplate);
+
+    // Process uploaded CSV (flexible up to 5 years, but we handle up to 5 to keep safe)
+    function processCSV(file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+            const text = evt.target.result;
+            const rows = text.split(/\r?\n/).filter(row => row.trim().length > 0);
+            if (rows.length < 2) {
+                csvResultsArea.innerHTML = "<div class='result-box' style='color:red'>⚠️ CSV must have header + data rows.</div>";
+                return;
+            }
+            const headers = rows[0].split(",").map(h => h.trim().replace(/^\uFEFF/, ''));
+            // expected columns: Project, InitialCost, Year1_Benefit, Year1_Cost, Year2_Benefit, Year2_Cost ... up to YearN
+            const projectsData = [];
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].split(",").map(c => c.trim());
+                if (cols.length < 2) continue;
+                const projectName = cols[0] || `Project ${i}`;
+                const initCost = parseFloat(cols[1]);
+                if (isNaN(initCost)) continue;
+                // parse benefits & costs from remaining columns: pattern Benefit, Cost, Benefit, Cost...
+                const yearlyPairs = [];
+                for (let j = 2; j < cols.length; j += 2) {
+                    const benefit = parseFloat(cols[j]);
+                    const cost = (j+1 < cols.length) ? parseFloat(cols[j+1]) : NaN;
+                    if (!isNaN(benefit) && !isNaN(cost)) {
+                        yearlyPairs.push({ benefit, cost });
+                    } else break;
+                }
+                if (yearlyPairs.length === 0) continue;
+                projectsData.push({ name: projectName, initCost, yearsData: yearlyPairs });
+            }
+            if (projectsData.length === 0) {
+                csvResultsArea.innerHTML = "<div class='result-box'>No valid project data found. Check CSV format.</div>";
+                return;
+            }
+            // compute for each project using same discount rate from main input (or default 5%)
+            let globalRate = parseFloat(discountInput.value);
+            if (isNaN(globalRate)) globalRate = 5.0;
+            const r = globalRate / 100;
+            let outputHtml = `<h3>📊 Bulk Analysis Results (discount rate ${globalRate}%)</h3><table style="width:100%; border-collapse:collapse;"><thead><tr><th>Project</th><th>Initial Cost</th><th>NPV ($)</th><th>BCR</th><th>Verdict</th></tr></thead><tbody>`;
+            for (let proj of projectsData) {
+                let pvBenefits = 0, pvCosts = 0;
+                for (let t = 0; t < proj.yearsData.length; t++) {
+                    const yearIdx = t+1;
+                    const benefit = proj.yearsData[t].benefit;
+                    const cost = proj.yearsData[t].cost;
+                    const df = Math.pow(1 + r, yearIdx);
+                    pvBenefits += benefit / df;
+                    pvCosts += cost / df;
+                }
+                const totalPVcostsIncludingInit = pvCosts + proj.initCost;
+                const npv = pvBenefits - totalPVcostsIncludingInit;
+                const bcr = (pvBenefits / totalPVcostsIncludingInit).toFixed(4);
+                const decision = npv > 0 ? "✅ Accept" : (npv < 0 ? "❌ Reject" : "Neutral");
+                outputHtml += `<tr><td>${escapeHtml(proj.name)}</td><td>$${proj.initCost.toFixed(2)}</td><td>$${npv.toFixed(2)}</td><td>${bcr}</td><td>${decision}</td></tr>`;
+            }
+            outputHtml += `</tbody></table><p><small>*BCR = PV(Benefits) / (PV(Costs)+InitialCost). Based on uploaded yearly benefits/costs.</small></p>`;
+            csvResultsArea.innerHTML = outputHtml;
+        };
+        reader.onerror = () => { csvResultsArea.innerHTML = "<div class='result-box'>Error reading file.</div>"; };
+        reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    processCsvBtn.addEventListener('click', () => {
+        if (csvFileInput.files.length === 0) {
+            csvResultsArea.innerHTML = "<div class='result-box'>Please select a CSV file first.</div>";
+            return;
+        }
+        processCSV(csvFileInput.files[0]);
+    });
+
+    // initial calculation on load
+    window.addEventListener('DOMContentLoaded', () => {
+        computeNPVAndBCR();
+    });
+</script>
+</body>
+</html>
